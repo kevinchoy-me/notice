@@ -5,19 +5,21 @@
   <title>Occurra</title>
   <meta name="description" content="Occurra is a calm, private place to notice your subscriptions and recurring payments. Everything stays in your browser.">
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#f9f8f6">
+  <meta name="theme-color" content="#f2eee6">
   <!-- Launch screen for the installed app only (display-mode: standalone). Pure CSS: the mark fades in,
        then the screen fades out after about a second, so it can never get stuck. Browsers and crawlers
        never see it, and "reduce motion" skips the animation. -->
   <style>
     /* Tokens for the launch screen. Declared here because this paints before styles.css loads;
        the values match --color-canvas and --color-accent there. */
-    :root { --launch-canvas: #f9f8f6; --launch-mark: #5b7c6e; }
+    :root { --launch-canvas: #f2eee6; --launch-mark: #3d6152; }
     #launch { display: none; }
     @media (display-mode: standalone) {
       #launch {
