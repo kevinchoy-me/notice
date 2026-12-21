@@ -4,13 +4,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: '#F9F8F6',
-        surface: '#FFFFFF',
+        canvas: '#F2EEE6',
+        surface: '#FBF9F5',
         ink: '#1C1B19',
-        'ink-muted': '#6B6560',
-        accent: '#5B7C6E',
-        'accent-strong': '#567669',
-        line: '#918D89',
+        'ink-muted': '#635D57',
+        accent: '#3D6152',
+        'accent-strong': '#3D6152',
+        line: '#8C877F',
+      },
+      fontFamily: {
+        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
       },
     },
   },

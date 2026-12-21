@@ -1,3 +1,4 @@
+/* Redesign 2026-12-21: "quiet ledger" (paper ground, deep sage accent, Instrument Serif titles, phone tab bar). Not re-checked with Hallmark since. */
 /* Hallmark · checked: 2026-11-08 · genre: editorial (inferred) · shape: app screen · surface: absolute
  * floor: 0 FAIL on the app screens · fixed: 67 (welcome step label), 48 (launch tokens), F26 (balanced heads), F15 (banner gap)
  * structural: 58, 77, 78, 9 on the public pages (/about, /track-subscriptions, /track-gift-cards, /privacy) need a full redesign; owner deferred
@@ -9,21 +10,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Soft Minimal / Airy Clarity */
+/* Quiet ledger: warm paper ground, one deep sage accent, serif titles over Inter. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+}
+
 :root {
-  --color-canvas: #f9f8f6;
-  --color-surface: #ffffff;
+  --color-canvas: #f2eee6;
+  --color-surface: #fbf9f5;
   --color-ink: #1c1b19;
-  --color-ink-muted: #6b6560;
-  --color-accent: #5b7c6e;
-  /* Accent for small text on canvas (4.7:1); --color-accent stays for large text and fills. */
-  --color-accent-strong: #567669;
+  /* 5.6:1 on canvas, 6.2:1 on surface. */
+  --color-ink-muted: #635d57;
+  /* 6:1 on canvas; white text on it is 6.9:1. */
+  --color-accent: #3d6152;
+  --color-accent-strong: #3d6152;
   /* Field edges: 3:1 on both canvas and surface. */
-  --color-line: #918d89;
-  --color-selection: rgb(91 124 110 / 0.2);
+  --color-line: #8c877f;
+  --color-selection: rgb(61 97 82 / 0.18);
   --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 1px rgb(28 27 25 / 0.05),
     0 1px 2px rgb(28 27 25 / 0.04),
-    0 8px 24px rgb(28 27 25 / 0.06);
+    0 12px 32px -12px rgb(28 27 25 / 0.1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -36,9 +63,16 @@
     scrollbar-color: var(--color-line) var(--color-canvas);
   }
 
+  html,
   body {
     background-color: var(--color-canvas);
+  }
+
+  body {
     color: var(--color-ink);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* Balanced heading lines, so no heading ends on a one-word stub on phones. */
@@ -70,13 +104,101 @@
 @layer components {
   .card {
     background-color: var(--color-surface);
-    border-radius: 1rem;
+    border-radius: 28px;
     padding: 1.5rem;
     box-shadow: var(--shadow-card);
   }
 
+  @media (min-width: 640px) {
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  /* Page titles: serif, with the one word doing the work in italic (<em>). */
+  .display {
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .display-sm {
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5.5vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .heading {
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-size: 1.625rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase text-ink-muted;
+    letter-spacing: 0.14em;
+  }
+
+  /* A big figure: the monthly total. */
+  .figure {
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+    font-size: clamp(3.25rem, 11vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The one solid action on a screen. */
+  .btn {
+    @apply inline-flex h-11 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-white disabled:opacity-35;
+    transition:
+      background-color 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .btn:hover:not(:disabled) {
+    background-color: #345446;
+  }
+
+  .btn-sm {
+    @apply h-9 px-5;
+  }
+
+  /* Quiet text controls: Edit, Remove, Cancel, Not now. */
+  .quiet {
+    @apply hit text-sm text-ink-muted transition-colors hover:text-ink;
+  }
+
+  .link {
+    @apply hit inline-block text-sm font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  /* Phone tab bar: a small dot marks the current tab; the slot is always there so labels never shift. */
+  @media (max-width: 639px) {
+    .tab::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+    }
+
+    .tab[aria-current='page']::before {
+      background-color: currentColor;
+    }
+  }
+
+  .label {
+    @apply text-[13px] font-medium text-ink-muted;
+  }
+
   .field {
-    @apply mt-1 block h-10 w-full rounded-xl border border-line bg-canvas px-3 text-ink transition-colors focus-visible:border-accent;
+    @apply mt-1.5 block h-11 w-full rounded-2xl border border-line bg-canvas/60 px-4 text-ink transition-colors focus-visible:border-accent;
     caret-color: var(--color-accent);
     /* Lets date inputs shrink to their column; Safari gives them a native minimum width otherwise. */
     min-width: 0;
@@ -86,20 +208,20 @@
      Only iOS matches this check, so desktop browsers keep their calendar icon. */
   @supports (-webkit-touch-callout: none) {
     /* Without native styling iOS puts the date text at the top of the box; a line height equal to the
-       inner height (40px field minus its 1px top and bottom border) centres it like the text fields. */
+       inner height (44px field minus its 1px top and bottom border) centres it like the text fields. */
     input[type='date'].field {
       -webkit-appearance: none;
       appearance: none;
       text-align: left;
       padding-top: 0;
       padding-bottom: 0;
-      line-height: calc(2.5rem - 2px);
+      line-height: calc(2.75rem - 2px);
     }
 
     input[type='date'].field::-webkit-date-and-time-value {
       margin: 0;
       text-align: left;
-      line-height: calc(2.5rem - 2px);
+      line-height: calc(2.75rem - 2px);
     }
   }
 

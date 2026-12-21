@@ -1,24 +1,26 @@
 <div class="space-y-8">
-  <section class="card">
-    <h1 class="text-xl font-light">Your renewals</h1>
+  <header>
+    <p class="eyebrow">Every renewal</p>
+    <h1 class="display mt-3">Your <em>renewals</em></h1>
+  </header>
 
+  <section class="card">
     @if (loadFailed()) {
-      <p class="mt-4 text-ink-muted" role="status">
+      <p class="text-ink-muted" role="status">
         Your subscriptions couldn’t be opened in this browser. Private browsing or blocked site data are the usual cause.
       </p>
     } @else if (subscriptions(); as subs) {
       @if (subs.length === 0) {
-        <p class="mt-4 text-ink-muted">Nothing to look at yet. Renewals will line up here once you add a subscription.</p>
+        <p class="text-ink-muted">Nothing to look at yet. Renewals will line up here once you add a subscription.</p>
       } @else {
-        <p class="mt-4 text-sm text-ink-muted">
-          Together, about <span class="text-ink">{{ monthlyTotal() | money }}</span> a month.
-        </p>
+        <p class="figure">{{ monthlyTotal() | money }}</p>
+        <p class="mt-3 text-sm text-ink-muted">Together, about that much a month.</p>
 
-        <ul class="mt-6 divide-y divide-ink/5">
+        <ul class="mt-6 divide-y divide-ink/10 border-t border-ink/10">
           @for (sub of subs; track sub.id) {
             <li class="flex items-baseline justify-between gap-4 py-4">
-              <div>
-                <p>{{ sub.name }}</p>
+              <div class="min-w-0">
+                <p class="font-medium">{{ sub.name }}</p>
                 <p class="mt-1 text-sm text-ink-muted">Renews {{ sub.nextRenewal | date: 'd MMM y' }}</p>
               </div>
               <p class="whitespace-nowrap text-ink-muted">
@@ -31,17 +33,14 @@
       }
     }
 
-    <a
-      routerLink="/subscriptions"
-      class="hit mt-6 inline-block text-sm text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-    >
+    <a routerLink="/subscriptions" [class]="subscriptions()?.length === 0 ? 'btn mt-8' : 'link mt-8'">
       {{ subscriptions()?.length === 0 ? 'Add your first subscription' : 'View subscriptions' }}
     </a>
   </section>
 
   @if (device(); as d) {
     <section class="card">
-      <h2 class="text-lg font-light">On this device</h2>
+      <h2 class="heading">On this device</h2>
       @if (d.subscriptions + d.expenses + d.vouchers === 0) {
         <p class="mt-4 text-ink-muted">Nothing saved yet. Whatever you add will stay here, on this device.</p>
       } @else {
